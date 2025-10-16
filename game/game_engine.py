@@ -1,6 +1,7 @@
 import pygame
-from .paddle import Paddle
-from .ball import Ball
+from game.paddle import Paddle
+from game.ball import Ball
+
 
 # Game Engine
 

@@ -22,8 +22,13 @@ class Ball:
             self.velocity_y *= -1
 
     def check_collision(self, player, ai):
-        if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
-            self.velocity_x *= -1
+        if self.rect().colliderect(player.rect()):
+            self.velocity_x = abs(self.velocity_x)
+            self.x = player.x + player.width
+        elif self.rect().colliderect(ai.rect()):
+            self.velocity_x = -abs(self.velocity_x)
+            self.x = ai.x - self.width
+
 
     def reset(self):
         self.x = self.original_x
@@ -33,3 +38,4 @@ class Ball:
 
     def rect(self):
         return pygame.Rect(self.x, self.y, self.width, self.height)
+
